@@ -1,1 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to an Array</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="card p-4" style="border-radius: 15px;">
+            <h1 style="font-weight: 700;">Add to an Array</h1>
+            <form>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="itemInput" placeholder="Type a value">
+                </div>
+                <button type="button" class="btn btn-primary px-4" onclick="addItem()" style="font-size: 18px; font-weight: 600;">Add</button>
+                <button type="button" class="btn btn-secondary px-4" onclick="displayItems()" style="font-size: 18px; font-weight: 600;">Display</button>
+            </form>
+            <div id="output" class="mt-4 mb-0" style="font-size: 20px; font-weight: 600;"></div>
+        </div>
+    </div>
+
+    <script>
+        var items = [];
+
+        function addItem() {
+            var value = document.getElementById("itemInput").value;
+            if (value === "") {
+                return;
+            }
+            items.push(value);
+            document.getElementById("itemInput").value = "";
+        }
+
+        function displayItems() {
+            var result = "";
+            for (var i = 0; i < items.length; i++) {
+                result = result + "Element " + i + " = " + items[i] + "<br>";
+            }
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+</body>
+
+</html>
