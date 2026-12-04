@@ -1,1 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="card p-4" style="border-radius: 15px;">
+            <h1 style="font-weight: 700;">Grade Calculator</h1>
+            <form>
+                <div class="mb-3">
+                    <label for="studentName" class="form-label">Name:</label>
+                    <input type="text" class="form-control" id="studentName">
+                </div>
+                <div class="mb-3">
+                    <label for="studentMark" class="form-label">Mark:</label>
+                    <input type="number" class="form-control" id="studentMark">
+                </div>
+                <button type="button" class="btn btn-primary px-4" onclick="getGrade()" style="font-size: 18px; font-weight: 600;">Get grade</button>
+            </form>
+            <p id="gradeResult" class="mt-4 mb-0" style="font-size: 22px; font-weight: 600;"></p>
+        </div>
+    </div>
+
+    <script>
+        function getGrade() {
+            var name = document.getElementById("studentName").value;
+            var mark = Number(document.getElementById("studentMark").value);
+            var result = document.getElementById("gradeResult");
+
+            if (mark < 0 || mark > 100 || isNaN(mark)) {
+                result.textContent = "Please enter a mark between 0 and 100.";
+                return;
+            }
+
+            var grade = "";
+            if (mark >= 90) {
+                grade = "A";
+            } else if (mark >= 80) {
+                grade = "B";
+            } else if (mark >= 70) {
+                grade = "C";
+            } else if (mark >= 60) {
+                grade = "D";
+            } else {
+                grade = "F";
+            }
+
+            result.textContent = name + ": " + mark + " \u2192 " + grade;
+        }
+    </script>
+</body>
+
+</html>
