@@ -20,25 +20,24 @@
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
                 <button class="btn btn-danger" onclick="clearAll()" style="font-size: 20px; font-weight: 700; padding: 14px 0;">C</button>
                 <button class="btn btn-secondary" onclick="deleteLast()" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&#9003;</button>
-                <button class="btn btn-warning" onclick="chooseOperator(&#39;%&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">%</button>
-                <button class="btn btn-warning" onclick="chooseOperator(&#39;/&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&divide;</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;7&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">7</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;8&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">8</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;9&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">9</button>
-                <button class="btn btn-warning" onclick="chooseOperator(&#39;*&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&times;</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;4&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">4</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;5&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">5</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;6&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">6</button>
-                <button class="btn btn-warning" onclick="chooseOperator(&#39;-&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&minus;</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;1&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">1</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;2&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">2</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;3&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">3</button>
-                <button class="btn btn-warning" onclick="chooseOperator(&#39;+&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">+</button>
-                <button class="btn btn-light" onclick="appendDigit(&#39;0&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0; grid-column: span 2;">0</button>
+                <button class="btn btn-warning" onclick="chooseOperator('%')" style="font-size: 20px; font-weight: 700; padding: 14px 0;">%</button>
+                <button class="btn btn-warning" onclick="chooseOperator('/')" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&divide;</button>
+                <button class="btn btn-light" onclick="appendDigit('7')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">7</button>
+                <button class="btn btn-light" onclick="appendDigit('8')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">8</button>
+                <button class="btn btn-light" onclick="appendDigit('9')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">9</button>
+                <button class="btn btn-warning" onclick="chooseOperator('*')" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&times;</button>
+                <button class="btn btn-light" onclick="appendDigit('4')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">4</button>
+                <button class="btn btn-light" onclick="appendDigit('5')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">5</button>
+                <button class="btn btn-light" onclick="appendDigit('6')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">6</button>
+                <button class="btn btn-warning" onclick="chooseOperator('-')" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&minus;</button>
+                <button class="btn btn-light" onclick="appendDigit('1')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">1</button>
+                <button class="btn btn-light" onclick="appendDigit('2')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">2</button>
+                <button class="btn btn-light" onclick="appendDigit('3')" style="font-size: 20px; font-weight: 600; padding: 14px 0;">3</button>
+                <button class="btn btn-warning" onclick="chooseOperator('+')" style="font-size: 20px; font-weight: 700; padding: 14px 0;">+</button>
+                <button class="btn btn-light" onclick="appendDigit('0')" style="font-size: 20px; font-weight: 600; padding: 14px 0; grid-column: span 2;">0</button>
                 <button class="btn btn-light" onclick="appendDecimal()" style="font-size: 20px; font-weight: 600; padding: 14px 0;">.</button>
                 <button class="btn btn-primary" onclick="calculate()" style="font-size: 20px; font-weight: 700; padding: 14px 0;">=</button>
             </div>
-            <p class="form-text mt-3 mb-0">Keyboard works too: 0-9, . + - * / %, Enter for =, Backspace to delete, Esc to clear.</p>
         </div>
     </div>
 
