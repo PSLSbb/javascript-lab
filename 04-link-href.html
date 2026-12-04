@@ -1,1 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read a Link</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="card p-4" style="border-radius: 15px;">
+            <h1 style="font-weight: 700;">Read a Link</h1>
+            <p style="font-size: 18px;"><a href="https://www.example.com" id="collegeLink">Visit our college</a></p>
+            <button class="btn btn-primary px-4" onclick="showHref()" style="font-size: 18px; font-weight: 600;">Show href</button>
+            <p id="hrefResult" class="mt-4 mb-0" style="font-size: 20px; font-weight: 600;"></p>
+        </div>
+    </div>
+
+    <script>
+        function showHref() {
+            var link = document.getElementById("collegeLink");
+            var href = link.getAttribute("href");
+            document.getElementById("hrefResult").textContent = href;
+        }
+    </script>
+</body>
+
+</html>
