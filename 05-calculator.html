@@ -1,1 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="card p-4 mx-auto" style="border-radius: 15px; max-width: 400px;">
+            <h1 style="font-weight: 700;">Calculator</h1>
+            <p id="display" class="p-3 mb-3 text-end" style="background-color: #f1f3f5; border-radius: 10px; font-size: 32px; font-weight: 600; min-height: 64px;">0</p>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                <button class="btn btn-danger" onclick="clearAll()" style="font-size: 20px; font-weight: 700; padding: 14px 0;">C</button>
+                <button class="btn btn-secondary" onclick="deleteLast()" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&#9003;</button>
+                <button class="btn btn-warning" onclick="chooseOperator(&#39;%&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">%</button>
+                <button class="btn btn-warning" onclick="chooseOperator(&#39;/&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&divide;</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;7&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">7</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;8&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">8</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;9&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">9</button>
+                <button class="btn btn-warning" onclick="chooseOperator(&#39;*&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&times;</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;4&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">4</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;5&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">5</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;6&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">6</button>
+                <button class="btn btn-warning" onclick="chooseOperator(&#39;-&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">&minus;</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;1&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">1</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;2&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">2</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;3&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0;">3</button>
+                <button class="btn btn-warning" onclick="chooseOperator(&#39;+&#39;)" style="font-size: 20px; font-weight: 700; padding: 14px 0;">+</button>
+                <button class="btn btn-light" onclick="appendDigit(&#39;0&#39;)" style="font-size: 20px; font-weight: 600; padding: 14px 0; grid-column: span 2;">0</button>
+                <button class="btn btn-light" onclick="appendDecimal()" style="font-size: 20px; font-weight: 600; padding: 14px 0;">.</button>
+                <button class="btn btn-primary" onclick="calculate()" style="font-size: 20px; font-weight: 700; padding: 14px 0;">=</button>
+            </div>
+            <p class="form-text mt-3 mb-0">Keyboard works too: 0-9, . + - * / %, Enter for =, Backspace to delete, Esc to clear.</p>
+        </div>
+    </div>
+
+    <script>
+        var firstNumber = "";
+        var operator = "";
+        var secondNumber = "";
+        var justCalculated = false;
+
+        function updateDisplay(value) {
+            document.getElementById("display").textContent = value;
+        }
+
+        function currentValue() {
+            if (operator === "") {
+                return firstNumber;
+            }
+            return secondNumber;
+        }
+
+        function setCurrentValue(value) {
+            if (operator === "") {
+                firstNumber = value;
+            } else {
+                secondNumber = value;
+            }
+        }
+
+        function appendDigit(digit) {
+            if (justCalculated) {
+                firstNumber = "";
+                operator = "";
+                secondNumber = "";
+                justCalculated = false;
+            }
+            var value = currentValue();
+            if (value === "0") {
+                value = digit;
+            } else {
+                value = value + digit;
+            }
+            setCurrentValue(value);
+            updateDisplay(value);
+        }
+
+        function appendDecimal() {
+            if (justCalculated) {
+                firstNumber = "";
+                operator = "";
+                secondNumber = "";
+                justCalculated = false;
+            }
+            var value = currentValue();
+            if (value.indexOf(".") === -1) {
+                if (value === "") {
+                    value = "0.";
+                } else {
+                    value = value + ".";
+                }
+                setCurrentValue(value);
+                updateDisplay(value);
+            }
+        }
+
+        function chooseOperator(newOperator) {
+            if (firstNumber === "" || firstNumber === "-") {
+                return;
+            }
+            if (operator !== "" && secondNumber !== "") {
+                calculate();
+                if (firstNumber === "Error") {
+                    return;
+                }
+            }
+            operator = newOperator;
+            justCalculated = false;
+        }
+
+        function calculate() {
+            if (operator === "" || secondNumber === "") {
+                return;
+            }
+            var first = parseFloat(firstNumber);
+            var second = parseFloat(secondNumber);
+            var result = 0;
+
+            if ((operator === "/" || operator === "%") && second === 0) {
+                updateDisplay("Error");
+                firstNumber = "Error";
+                operator = "";
+                secondNumber = "";
+                justCalculated = true;
+                return;
+            }
+
+            switch (operator) {
+                case "+":
+                    result = first + second;
+                    break;
+                case "-":
+                    result = first - second;
+                    break;
+                case "*":
+                    result = first * second;
+                    break;
+                case "/":
+                    result = first / second;
+                    break;
+                case "%":
+                    result = first % second;
+                    break;
+            }
+
+            firstNumber = String(result);
+            operator = "";
+            secondNumber = "";
+            justCalculated = true;
+            updateDisplay(firstNumber);
+        }
+
+        function clearAll() {
+            firstNumber = "";
+            operator = "";
+            secondNumber = "";
+            justCalculated = false;
+            updateDisplay("0");
+        }
+
+        function deleteLast() {
+            if (justCalculated) {
+                clearAll();
+                return;
+            }
+            var value = currentValue();
+            value = value.slice(0, -1);
+            setCurrentValue(value);
+            if (value === "") {
+                updateDisplay("0");
+            } else {
+                updateDisplay(value);
+            }
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key >= "0" && event.key <= "9") {
+                appendDigit(event.key);
+            } else if (event.key === ".") {
+                appendDecimal();
+            } else if (event.key === "+" || event.key === "-" || event.key === "*" || event.key === "/" || event.key === "%") {
+                chooseOperator(event.key);
+            } else if (event.key === "Enter" || event.key === "=") {
+                calculate();
+            } else if (event.key === "Backspace") {
+                deleteLast();
+            } else if (event.key === "Escape") {
+                clearAll();
+            }
+        });
+    </script>
+</body>
+
+</html>
